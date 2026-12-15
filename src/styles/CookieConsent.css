@@ -1,0 +1,58 @@
+
+.cookieBanner {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  width: min(440px, calc(100vw - 40px));
+  box-sizing: border-box;
+  padding: 18px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,.2);
+  z-index: 190;
+  text-align: left;
+}
+
+.cookieBanner p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 10px 0 16px;
+}
+
+.cookieActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cookieActions button {
+  flex: 1;
+  font-size: 13px;
+}
+
+.cookieSettings {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.cookieSettings:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+@media (max-width: 520px) {
+  .cookieBanner {
+    bottom: 12px;
+    left: 12px;
+    width: calc(100vw - 24px);
+  }
+}

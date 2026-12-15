@@ -138,3 +138,30 @@
 
   .footerRight{ margin-top:8px; }
 }
+
+.footerLegal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 800px) {
+  .footerBarInner {
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .footerCenter {
+    flex: 0 1 auto;
+  }
+
+  .footerRight {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 799px) {
+  .footerLegal {
+    width: 100%;
+  }
+}

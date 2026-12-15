@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import CookieConsent from "./CookieConsent.jsx";
 
 function digitsPhone(phone) {
   return String(phone || "").replace(/[^\d+]/g, "");
@@ -27,6 +28,10 @@ export default function Footer({ phone, tg, wa, max }) {
             <span className="sep" aria-hidden="true" />
 <a className="footerLink" href={max} target="_blank" rel="noreferrer">MAX</a>
           </div>
+        </div>
+
+          <div className="footerLegal">
+          <CookieConsent />
         </div>
 
         {/* справа: копирайт */}
