@@ -1,6 +1,7 @@
 // src/pages/Prices.jsx
 import { useMemo, useState } from "react";
 import Seo from "../components/Seo.jsx";
+import PersonalDataConsent, { readConsent } from "../components/PersonalDataConsent.jsx";
 import "../styles/Prices.css";
 
 function digitsOnly(s) {
@@ -18,7 +19,14 @@ export default function Prices() {
     const formEl = e.currentTarget;
     const fd = new FormData(formEl);
 
+    const consent = readConsent(formEl);
+    if (!consent.consentAccepted) {
+      setResultText("Подтвердите согласие на обработку персональных данных.");
+      return;
+    }
+
     const payload = {
+      ...consent,
       name: String(fd.get("name") || "").trim(),
       phone: String(fd.get("phone") || "").trim(),
       comment: String(fd.get("comment") || "").trim(),
@@ -243,6 +251,7 @@ export default function Prices() {
                   {sending ? "Отправляем..." : "Отправить"}
                 </button>
 
+                <PersonalDataConsent />
                 {resultText && <div className="sentOk">{resultText}</div>}
               </form>
             </div>

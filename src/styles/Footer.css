@@ -165,3 +165,8 @@
     width: 100%;
   }
 }
+
+.footerLegal {
+  flex-direction: column;
+  gap: 5px;
+}

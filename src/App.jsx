@@ -13,6 +13,7 @@ import Reviews from "./pages/Reviews.jsx";
 
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
+import PersonalDataConsent, { readConsent } from "./components/PersonalDataConsent.jsx";
 
 function getTheme() {
   const saved = localStorage.getItem("theme");
@@ -130,6 +131,11 @@ export default function App() {
   async function onSubmitModal(e) {
     e.preventDefault();
     setSentText("");
+    const consent = readConsent(e.currentTarget);
+    if (!consent.consentAccepted) {
+      showToast("err", "Подтвердите согласие на обработку персональных данных");
+      return;
+    }
 
     if (digitsOnly(form.phone).length < 10) {
       showToast("err", "Введите телефон (минимум 10 цифр)");
@@ -143,6 +149,7 @@ export default function App() {
         phone: form.phone,
         comment: "",
         source: "contacts_modal",
+        ...consent,
       });
 
       const msg = data?.id ? `Заявка отправлена ✅ №${data.id}` : "Заявка отправлена ✅";
@@ -256,6 +263,7 @@ export default function App() {
                 {sending ? "Отправляем..." : "Отправить"}
               </button>
 
+              <PersonalDataConsent />
               {sentText && <div className="sentOk">{sentText}</div>}
             </form>
           </div>

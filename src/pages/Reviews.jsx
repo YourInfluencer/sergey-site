@@ -1,6 +1,7 @@
 // src/pages/Reviews.jsx
 import { useEffect, useMemo, useRef, useState } from "react";
 import Seo from "../components/Seo.jsx";
+import PersonalDataConsent, { readConsent } from "../components/PersonalDataConsent.jsx";
 import "../styles/Reviews.css";
 import { REVIEWS } from "../data/reviews.data";
 
@@ -111,6 +112,11 @@ export default function Reviews({ onLeadSubmit }) {
 
     const formEl = e.currentTarget;
     const fd = new FormData(formEl);
+    const consent = readConsent(formEl);
+    if (!consent.consentAccepted) {
+      setResultReview("Подтвердите согласие на обработку персональных данных.");
+      return;
+    }
 
     // honeypot: если заполнено — бот
     const hp = String(fd.get("company") || "").trim();
@@ -133,6 +139,7 @@ export default function Reviews({ onLeadSubmit }) {
       setSendingReview(true);
 
       await onLeadSubmit({
+        ...consent,
         name,
         phone,
         comment: `ОТЗЫВ:\n${text}`,
@@ -143,7 +150,7 @@ export default function Reviews({ onLeadSubmit }) {
         pageTs: pageTsRef.current,
       });
 
-      setResultReview("Спасибо! Отзыв отправлен ✅ (появится после проверки)");
+      setResultReview("Спасибо! Отзыв отправлен на проверку ✅");
       formEl.reset();
       setHuman(false);
       setCooldown();
@@ -162,6 +169,11 @@ export default function Reviews({ onLeadSubmit }) {
 
     const formEl = e.currentTarget;
     const fd = new FormData(formEl);
+    const consent = readConsent(formEl);
+    if (!consent.consentAccepted) {
+      setResultPromo("Подтвердите согласие на обработку персональных данных.");
+      return;
+    }
 
     const name = String(fd.get("name") || "").trim();
     const phone = String(fd.get("phone") || "").trim();
@@ -175,6 +187,7 @@ export default function Reviews({ onLeadSubmit }) {
       setSendingPromo(true);
 
       await onLeadSubmit({
+        ...consent,
         name,
         phone,
         comment: "КОНСУЛЬТАЦИЯ: Перезвонить по заявке с блока под отзывами.",
@@ -199,7 +212,7 @@ export default function Reviews({ onLeadSubmit }) {
     <>
     <Seo
         title="Отзывы"
-        description="Отзывы клиентов о ремонте и настройке техники во Владивостоке. Можно оставить отзыв — публикуем после проверки."
+        description="Отзывы клиентов о ремонте и настройке техники во Владивостоке. Можно отправить отзыв на проверку."
         path="/reviews"
       />
     <section className="section">
@@ -208,7 +221,7 @@ export default function Reviews({ onLeadSubmit }) {
       <div className="wrap">
         <h1 className="pageTitle">Отзывы</h1>
         <p className="muted">
-          Спасибо вам за доверие. Отзыв появляется после проверки (чтобы не было спама).
+          Спасибо вам за доверие. Отзыв можно отправить на проверку.
         </p>
 
         <div className="reviewsGrid">
@@ -233,7 +246,7 @@ export default function Reviews({ onLeadSubmit }) {
           <div className="card reviewFormCard">
             <div className="cardTitle">Оставьте отзыв</div>
             <p className="muted" style={{ marginTop: 0 }}>
-              Имя и телефон нужны для проверки. На странице телефон не публикуется.
+              Имя и телефон нужны для проверки. Отправка отзыва не является согласием на публикацию персональных данных.
             </p>
 
             <form
@@ -273,6 +286,7 @@ export default function Reviews({ onLeadSubmit }) {
                 {sendingReview ? "Отправляем..." : "Отправить отзыв"}
               </button>
 
+              <PersonalDataConsent />
               {resultReview && <div className="sentOk">{resultReview}</div>}
             </form>
           </div>
@@ -301,6 +315,7 @@ export default function Reviews({ onLeadSubmit }) {
             <button className="btn btnPrimary" type="submit" disabled={sendingPromo}>
               {sendingPromo ? "Отправляем..." : "Получить консультацию"}
             </button>
+            <PersonalDataConsent />
           </form>
 
           <div className="reviewsPromoBottomText">Перезвоним быстро</div>

@@ -30,7 +30,15 @@ export default function Footer({ phone, tg, wa, max }) {
           </div>
         </div>
 
-          <div className="footerLegal">
+        <div className="footerLegal">
+          <a
+          className="cookieSettings"
+          href="/legal/privacy.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          >
+          Политика конфиденциальности
+          </a>
           <CookieConsent />
         </div>
 

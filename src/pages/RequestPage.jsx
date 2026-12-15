@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Seo from "../components/Seo.jsx";
+import PersonalDataConsent, { readConsent } from "../components/PersonalDataConsent.jsx";
 import "../styles/Request.css";
 
 function digitsOnly(s) {
@@ -44,6 +45,12 @@ export default function RequestPage({ onLeadSubmit }) {
   async function submit(e) {
     e.preventDefault();
     setResult("");
+    const formEl = e.currentTarget;
+    const consent = readConsent(formEl);
+    if (!consent.consentAccepted) {
+      setResult("Подтвердите согласие на обработку персональных данных.");
+      return;
+    }
 
     if (!canSend) {
       setResult("Введите телефон (минимум 10 цифр).");
@@ -58,6 +65,7 @@ export default function RequestPage({ onLeadSubmit }) {
         phone,
         comment,
         source: "request_page",
+        ...consent,
         page: "/request",
         pageTitle: title,
       });
@@ -66,6 +74,7 @@ export default function RequestPage({ onLeadSubmit }) {
       setName("");
       setPhone("");
       setComment("");
+      formEl.elements.namedItem("personalDataConsent").checked = false;
       prefillAppliedRef.current = false;
     } catch (err) {
       console.error(err);
@@ -168,6 +177,7 @@ export default function RequestPage({ onLeadSubmit }) {
 
             <div className="muted small requestHint">{hint}</div>
 
+            <PersonalDataConsent />
             {result && <div className="sentOk requestResult">{result}</div>}
           </form>
         </div>
