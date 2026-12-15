@@ -648,7 +648,7 @@ export default function Home({ phone, tg, wa, max, onOpenContacts }) {
             <div className="trustCard">
               <img className="trustImg" src="/img/trust-1.webp" alt="" loading="lazy" />
               <div className="trustTitle">Более 10 лет в сфере</div>
-              <div className="trustText">Около 120 тысяч довольных клиентов.</div>
+              <div className="trustText">Более 9 тысяч довольных клиентов.</div>
             </div>
 
             <div className="trustCard">
