@@ -130,7 +130,7 @@
   .consultTextarea{ min-height: 280px; }
 }
 
-/* планшеты/телефоны — кнопки в 2 колонки */
+/* планшеты — кнопки в 2 колонки */
 @media (max-width: 700px){
   .consultCta{
     display:grid;

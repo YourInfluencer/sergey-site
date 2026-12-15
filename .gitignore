@@ -33,3 +33,15 @@ server/node_modules
 # frontend deps/build
 node_modules
 dist
+# Personal data and secrets
+.env
+.env.*
+*.jsonl
+*.sqlite
+*.sqlite3
+*.db
+*.db-*
+*.pem
+*.key
+*.bak
+backups/
